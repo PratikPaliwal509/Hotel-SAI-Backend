@@ -20,7 +20,19 @@ const staffRoutes = require('./routes/staff');
 const dashboardRoutes = require('./routes/dashboard');
 
 const app = express();
-app.use(cors());
+// app.use(cors());
+const corsOptions = {
+  origin: [
+    "http://localhost:5173","https://hotel-sai-frontend.vercel.app"
+    // Add your deployed frontend URL here
+  ],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
+// 
 app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
